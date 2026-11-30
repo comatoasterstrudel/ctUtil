@@ -42,7 +42,7 @@ class CtMenuManager
 	/**
 	 * Is this menu currently enabled?
 	 */
-    var enabled:Bool = false;
+    public var enabled:Bool = false;
     
 	/**
 	 * Which rack is currently selected
