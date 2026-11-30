@@ -287,6 +287,8 @@ class CtMenuManager
 	 */
 	public function setMenuOptions(menuOptions:Array<Array<CtMenuOption>>, ?reset:Bool = false):Void
 	{		
+		if(!checkOptionsValidity(menuOptions)) return;
+
 		this.menuOptions = menuOptions.filter(function(subArray) {
 			return subArray.length > 0;
 		});
@@ -304,7 +306,7 @@ class CtMenuManager
 	 * @param reset Should this menu reset the currently selected option to 0?
 	 */
     public function enable(?reset:Bool = false):Void{
-		if (menuOptions.length < 1)
+		if (!checkOptionsValidity(menuOptions))
 		{
 			FlxG.log.error("Can't enable menu without options!! Run setMenuOptions() first!");
 			enabled = false;
@@ -326,6 +328,16 @@ class CtMenuManager
         if(cursor != null) cursor.kill();
 		if (reset)
 			resetSelected();
+	}
+
+	function checkOptionsValidity(options:Array<Array<CtMenuOption>>):Bool{
+		if(options.length <= 0) return false;
+
+		for(rack in options){
+			if(rack.length <= 0) return false;
+		}
+
+		return true;	
 	}
 
 	/**
