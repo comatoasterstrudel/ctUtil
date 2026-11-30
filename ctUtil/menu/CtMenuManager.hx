@@ -287,12 +287,14 @@ class CtMenuManager
 	 */
 	public function setMenuOptions(menuOptions:Array<Array<CtMenuOption>>, ?reset:Bool = false):Void
 	{		
-		if(!checkOptionsValidity(menuOptions)) return;
-
-		this.menuOptions = menuOptions.filter(function(subArray) {
+		menuOptions = menuOptions.filter(function(subArray) {
 			return subArray.length > 0;
 		});
 
+		if(!checkOptionsValidity(menuOptions)) return;
+
+		this.menuOptions = menuOptions;
+		
 		if (reset)
 			resetSelected();
 		if (enabled)
