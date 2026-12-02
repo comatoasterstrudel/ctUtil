@@ -110,6 +110,10 @@ class CtMenuManager
 
 	public static var allowOverlappingUISounds:Bool = false;
 	
+	public var disableLooping:Bool = false;
+
+	public var disableRackLooping:Bool = false;
+
 	/**
 	 * Call this to initialize the menu or change the options it has.
 	 * @param menuOptions The list of menuOptions this menu has
@@ -189,11 +193,11 @@ class CtMenuManager
 
 		if (curRack >= menuOptions.length)
 		{
-			curRack = 0;
+			if(disableRackLooping) curRack = menuOptions.length - 1; else curRack = 0;
 		}
 		else if (curRack < 0)
 		{
-			curRack = menuOptions.length - 1;
+			if(disableRackLooping) curRack = 0; else curRack = menuOptions.length - 1;
 		}
 
 		if(curRack != lastRack && amount != 0){
@@ -217,9 +221,9 @@ class CtMenuManager
         
 		if (curSelected >= menuOptions[curRack].length)
 		{
-            curSelected = 0;
+            if(disableLooping) curSelected = menuOptions[curRack].length - 1; else curSelected = 0;
         } else if(curSelected < 0){
-			curSelected = menuOptions[curRack].length - 1;
+			if(disableLooping) curSelected = curSelected = 0; else curSelected = menuOptions[curRack].length - 1;
         }
 
 		if(curSelected != lastSelected && amount != 0){
