@@ -38,21 +38,34 @@ class CtUtil
 	} 
 	/**
 	 * Call this to center a sprites X values evenly, around a certain point
+	 * @param axis x or y
 	 * @param sprites An array of FlxSprite to center
 	 * @param spacing How much space you want between the sprites
 	 * @param xpos Where you want them to be centered around. Defaults to the middle of the screen
 	 */
-	public static function centerGroup(sprites:Array<FlxSprite>, spacing:Float, ?xpos:Float):Void
+	public static function centerGroup(axes:FlxAxes, sprites:Array<FlxSprite>, spacing:Float, ?xpos:Float):Void
 	{
+		var doX:Bool = false;
+
+		switch(axes){
+			case X:
+				doX = true;
+			case Y:
+				doX = false;
+			default:
+				FlxG.log.error("[CtUtil] centerGroup only allows X and Y!!");
+				return;
+		}
+
 		if (xpos == null) {
-			xpos = FlxG.width / 2;
+			xpos = (doX ? FlxG.width : FlxG.height) / 2;
 		}
 
 		var totalWidth:Float = 0;
 
 		for (i in sprites)
 		{
-			totalWidth += i.width;
+			totalWidth += (doX ? i.width : i.height);
 		}
 		totalWidth += spacing * (sprites.length - 1);
 
@@ -61,8 +74,8 @@ class CtUtil
 		var currentX:Float = startX;
 		for (sprite in sprites)
 		{
-			sprite.x = currentX;
-			currentX += sprite.width + spacing;
+			if(doX) sprite.x = currentX; else sprite.y = currentX;
+			currentX += (doX ? sprite.width : sprite.height) + spacing;
 		}
 	}
 

@@ -47,4 +47,5 @@ import flixel.util.FlxSignal;
 import flixel.util.FlxSignal.FlxTypedSignal;
 import openfl.geom.Rectangle;
 import ctUtil.json.CtJsonRegistry;
+import flixel.util.FlxAxes;
 using StringTools;
