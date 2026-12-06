@@ -43,7 +43,7 @@ class CtUtil
 	 * @param spacing How much space you want between the sprites
 	 * @param xpos Where you want them to be centered around. Defaults to the middle of the screen
 	 */
-	public static function centerGroup(axes:FlxAxes, sprites:Array<FlxSprite>, spacing:Float, ?xpos:Float):Void
+	public static function centerGroup(axes:FlxAxes, sprites:Array<FlxSprite>, spacing:Float, ?xpos:Float, ?persistentSize:Null<Float>):Void
 	{
 		var doX:Bool = false;
 
@@ -61,11 +61,15 @@ class CtUtil
 			xpos = (doX ? FlxG.width : FlxG.height) / 2;
 		}
 
+		function getSize(spr:FlxSprite):Float{
+			return persistentSize ?? (doX ? spr.width : spr.height);
+		}
+
 		var totalWidth:Float = 0;
 
 		for (i in sprites)
 		{
-			totalWidth += (doX ? i.width : i.height);
+			totalWidth += getSize(i);
 		}
 		totalWidth += spacing * (sprites.length - 1);
 
@@ -75,7 +79,7 @@ class CtUtil
 		for (sprite in sprites)
 		{
 			if(doX) sprite.x = currentX; else sprite.y = currentX;
-			currentX += (doX ? sprite.width : sprite.height) + spacing;
+			currentX += getSize(sprite) + spacing;
 		}
 	}
 
