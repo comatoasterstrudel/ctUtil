@@ -73,14 +73,16 @@ class CtControls
                     }
                 } 
                 
-                if (control.inputPad != null){
-                    switch(type){
-                        case JUSTRELEASED:
-                            if(isGamepadActive() && FlxG.gamepads.lastActive.anyJustReleased(control.inputPad)) result = true;
-                        case PRESSED:
-                            if(isGamepadActive() && FlxG.gamepads.lastActive.anyPressed(control.inputPad)) result = true;
-                        case JUSTPRESSED:
-                            if(isGamepadActive() && FlxG.gamepads.lastActive.anyJustPressed(control.inputPad)) result = true;
+                if (control.inputPad != null && isGamepadActive()){
+                    for(gamepad in FlxG.gamepads.getActiveGamepads()){
+                        switch(type){
+                            case JUSTRELEASED:
+                                if(gamepad.anyJustReleased(control.inputPad)) result = true;
+                            case PRESSED:
+                                if(gamepad.anyPressed(control.inputPad)) result = true;
+                            case JUSTPRESSED:
+                                if(gamepad.anyJustPressed(control.inputPad)) result = true;
+                        }
                     }
                 }
                 
