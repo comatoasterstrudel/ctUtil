@@ -5,18 +5,32 @@ package ctUtil.cache;
  */
 class CtCache {
     public static function cacheAudio(ids:Array<String>):Void{
-        if(ids.length <= 0){
-            trace("[CtCache] Can't cache " + ids.length + " audios..");
+        var audioToCache:Array<String> = [];
+
+        for(audio in ids){
+            if(audioToCache.contains(audio)){
+                trace(["[CtCache] Duplicate audio found: " + audio]);
+                continue;
+            }
+            if(!Assets.exists(audio)){
+                trace("[CtCache] Can't find audio: " + audio);
+                continue;
+            }
+            audioToCache.push(audio);
         }
 
-        trace("[CtCache] Caching audio list (" + ids.length + ")");
+        if(ids.length <= 0){
+            trace("[CtCache] Can't cache " + audioToCache.length + " audios..");
+        }
 
-        for(id in ids){
+        trace("[CtCache] Caching audio list (" + audioToCache.length + ")");
+
+        for(id in audioToCache){
             trace("[CtCache] Caching audio... " + id);
             FlxG.sound.cache(id);
             trace("[CtCache] Cached audio! " + id);
         }
 
-        trace("[CtCache] Done Caching audio list (" + ids.length + ")");
+        trace("[CtCache] Done Caching audio list (" + audioToCache.length + ")");
     }
 }
