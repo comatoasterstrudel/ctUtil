@@ -38,11 +38,13 @@ class CtScript
             name = StringTools.replace(name, ending, "");
         }
         
-        script = new Iris(Assets.getText(scriptPath), {name: name});
+        script = new Iris(Assets.getText(scriptPath), {name: name, autoRun: false});
         
         for(value in defaultValues){
             setValue(value);
         }
+        
+        script.execute();
     }
     
     /**
