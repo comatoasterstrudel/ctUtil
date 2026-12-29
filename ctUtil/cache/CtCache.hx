@@ -28,7 +28,6 @@ class CtCache {
         for(id in audioToCache){
             trace("[CtCache] Caching audio... " + id);
             FlxG.sound.cache(id);
-            trace("[CtCache] Cached audio! " + id);
         }
 
         trace("[CtCache] Done Caching audio list (" + audioToCache.length + ")");
