@@ -7,7 +7,7 @@ class CtText extends FlxText
 {
     public var lerpManager:CtLerpManager;
      
-    public function new(?x:Float, ?y:Float, ?text:String = "", ?font:String, ?size:Int, ?antialiasing = true):Void{
+    public function new(?x:Float, ?y:Float, ?text:String = "", ?font:String, ?size:Int, ?antialiasing:Null<Bool> = null):Void{
         if(text == null) text = "";
         
         super(x,y);
@@ -15,6 +15,9 @@ class CtText extends FlxText
         this.text = text;
         this.font = font;
         this.size = size;
+
+        if(antialiasing == null) antialiasing = FlxSprite.defaultAntialiasing;
+        
 	    this.antialiasing = antialiasing;
         
         lerpManager = new CtLerpManager(this);

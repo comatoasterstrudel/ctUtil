@@ -7,8 +7,10 @@ class CtSprite extends FlxSprite
 {
     public var lerpManager:CtLerpManager;
      
-    public function new(?x:Float, ?y:Float, ?antialiasing = true):Void{
+    public function new(?x:Float, ?y:Float, ?antialiasing:Null<Bool> = null):Void{
         super(x,y);
+        
+        if(antialiasing == null) antialiasing = FlxSprite.defaultAntialiasing;
         
 	    this.antialiasing = antialiasing;
         
