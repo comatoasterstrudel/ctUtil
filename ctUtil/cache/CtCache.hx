@@ -9,7 +9,7 @@ class CtCache {
 
         for(audio in ids){
             if(audioToCache.contains(audio)){
-                trace(["[CtCache] Duplicate audio found: " + audio]);
+                trace("[CtCache] Duplicate audio found: " + audio);
                 continue;
             }
             if(!Assets.exists(audio)){
